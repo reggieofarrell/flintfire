@@ -1,4 +1,4 @@
-import sharedPrettierConfig from '@casadega-development/ts-repo-tooling/prettier';
+import sharedPrettierConfig from '@casadega-development/repo-tooling/prettier';
 
 /**
  * Extend the shared TypeScript formatting baseline while preserving the

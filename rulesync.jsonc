@@ -42,11 +42,10 @@
   // application-specific rules and skills remain authored locally.
   "sources": [
     {
-      "source": "@casadega-development/ts-repo-tooling",
+      "source": "@casadega-development/repo-tooling",
       "transport": "npm",
-      "registry": "https://npm.pkg.github.com",
-      "ref": "0.9.0",
-      "tokenEnv": "NODE_AUTH_TOKEN",
+      "registry": "https://packages.casadega.dev",
+      "ref": "0.17.0",
       "rules": [
         "casadega-branch-naming",
         "casadega-sonarqube-safety",

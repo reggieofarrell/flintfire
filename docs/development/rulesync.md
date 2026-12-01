@@ -8,19 +8,18 @@ cross-repository rules are restored from the exact shared tooling release record
 (`rulesync generate --check`) fails on drift and runs in the pre-push hook, PR CI, and
 `release:verify`.
 
-After a clean dependency installation, run `npm run rules:install` with private-package credentials
-to restore the exact shared inputs from `rulesync-npm.lock.json`. CI performs this explicitly before
-checking generated output; `.curated/` caches are never committed.
+After a clean dependency installation, run `npm run rules:install` to restore the exact shared
+inputs from `rulesync-npm.lock.json`. CI performs this explicitly before checking generated output;
+`.curated/` caches are never committed.
 
 The CLI versions are **devDependencies** pinned in `package-lock.json`. CI installs with `npm ci`,
 so a caret range in `package.json` does **not** float to new releases. Root and `website/.npmrc` set
 `min-release-age=2` (npm 11.10+): new resolves skip versions published in the last two days. Do not
 install an exact too-new public version to bypass that — see the root `.npmrc` comments. Only the
-exact private shared tooling package has a reviewed exception; its dependencies retain the cooldown.
+exact shared tooling package has a reviewed exception; its dependencies retain the cooldown.
 
-The shared package and RuleSync npm transport require private GitHub Packages access. Follow
-[private-packages.md](./private-packages.md); CI maps `CASADEGA_PACKAGES_TOKEN` to `NODE_AUTH_TOKEN`
-only for dependency and policy restoration.
+The shared package and RuleSync npm transport use the public Casadega mirror. See
+[shared tooling packages](./private-packages.md).
 
 ## Generation contract
 

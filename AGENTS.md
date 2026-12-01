@@ -83,7 +83,7 @@ Scoped rules currently defined:
   two days old (`.npmrc` `min-release-age=2`) and, when generated files change, the Cursor Agent
   CLI (Grok 4.5) reviews the diff — see `docs/development/rulesync.md`. Do not float the CLI with
   `npx rulesync@latest`, and do not pass `--min-release-age=0` to bypass the cooldown.
-  The exact private `@casadega-development/ts-repo-tooling` package is exempt so reviewed internal
+  The exact `@casadega-development/repo-tooling` package is exempt so reviewed internal
   releases can be adopted immediately; its dependencies retain the two-day cooldown.
 - **Agent configuration:** `npm run agent-config:check` rejects symbolic links in owned agent
   configuration and GitHub files, checking the filesystem and Git index independently. It runs
@@ -356,31 +356,27 @@ Examples:
 - Preserve exit status `0` for success, `1` for blocking failures, and `2` only for unavailable
   external prerequisites. A quality failure, invalid token, malformed configuration, or scanner
   failure must never be converted into a skip.
-- Pin TypeScript Repo Tooling and shared RuleSync inputs to reviewed versions or lock revisions.
-  Adopt changes explicitly instead of consuming a floating branch in protected quality gates.
+- Pin Repo Tooling and shared RuleSync inputs to reviewed versions or lock revisions. Adopt changes
+  explicitly instead of consuming a floating branch in protected quality gates.
 
 # Test falsification and assertion strength
 
-- A test added for a bug, guard, rejection path, or behavior-preserving refactor is not proven by a
-  green run alone. Temporarily reintroduce the smallest local source mutation that recreates the
-  claimed defect, run the narrow test, confirm it fails for the expected reason, and restore the
-  correct implementation before handoff.
-- Use one mutation for each independent behavior claimed as regression coverage. A single red run
-  for a file does not prove unrelated branches, guards, or accumulators in that file.
-- If the test remains green while the defect is present, rewrite or remove it. When a test cannot
-  reasonably discriminate a defect, describe it as contract or invariant coverage rather than
-  claiming it as regression coverage.
-- Prefer assertions that pin the complete expected public value. Negated substring assertions such
-  as `not.toContain(secret)` or `not.toMatch(pattern)` can stay green when output leaks, truncates,
-  or mangles part of the forbidden value. When the contract is genuinely absence, bound the result
-  with an exact positive assertion or a structural check that proves the intended output.
-- Make test inputs isolate the behavior under examination. Even an exact assertion is vacuous when
-  an unrelated field, suffix, timestamp, or identifier can distinguish the result while the target
-  behavior is broken. Hold every other result-affecting input constant.
-- Keep mutations local and reversible. Never falsify a test by changing production data, remote
-  services, credentials, shared infrastructure, or committed history.
-- Report the mutation and narrow command used to observe the expected failure. Do not leave the
-  temporary mutation in the working tree.
+- For every new or materially strengthened behavioral test, use a negative control. Run the focused
+  test against the original bug, or temporarily break the smallest piece of behavior the test
+  protects. Confirm it fails for the expected reason, restore the correct code, and verify that the
+  focused test passes.
+- One intentional break can cover several assertions that protect the same behavior. When several
+  tests claim to catch that defect, verify that each fails for the expected reason. Use separate
+  breaks for independent behaviors.
+- If the test passes while the behavior is broken, strengthen the test and repeat the check. Report
+  any negative control that could not be run and leave the claim unverified.
+- Prefer exact public values and structural assertions. A partial or negated substring match can
+  miss truncation, corruption, or partial disclosure. Hold unrelated inputs constant so only the
+  behavior under test can explain the result.
+- Keep mutations local and reversible. Preserve unrelated work and avoid production data, remote
+  services, credentials, shared infrastructure, and committed history.
+- Record the intentional break and the focused command in the existing verification summary. This is
+  part of the test evidence and needs no separate report.
 
 # Testing quality
 
@@ -392,9 +388,8 @@ Examples:
 - Run relevant existing tests before changing their expectations. Presume an existing failure is a
   regression until a requested behavior change justifies the new expectation. Report each changed
   expectation with its old and new values and the request or contract authorizing the change.
-- For bug fixes, first observe the narrow regression test fail against the unfixed behavior. For new
-  behavior, falsify the important assertions with a reversible local source mutation as required by
-  casadega-test-falsification. A green test derived only from newly written code is not an oracle.
+- Follow casadega-test-falsification for new and materially strengthened behavioral tests. Verify
+  the focused test fails against the targeted defect and passes after restoring the correct code.
 
 - Test observable behavior, public contracts, failure modes, boundary values, and cleanup. A test
   that merely executes code, snapshots implementation detail, or calls a private helper cannot prove
@@ -411,5 +406,15 @@ Examples:
   test that owns them. Do not use arbitrary sleeps, production services, or order-dependent state.
 - Do not delete, skip, weaken, or broadly mock meaningful tests merely to make the suite pass.
   Resolve ambiguous competing contracts with the user.
-- Preserve coverage ratchets and follow the shared casadega-test-falsification rule for regression,
-  guard, rejection, and behavior-preserving-refactor tests.
+- Preserve coverage ratchets. Use the shared quality-gates rule to choose the checks for the current
+  handoff.
+
+## Frontend coverage
+
+- Default to Playwright functional tests for user-facing React behavior. Use contract-backed mocks
+  for remote dependencies when the journey can be verified locally.
+- Keep focused unit tests for frontend logic such as reducers, query behavior, and subscription
+  lifecycles.
+- Reserve isolated React component tests for substantial interaction contracts the component owns
+  that benefit from focused coverage. Skip dedicated tests for presentation-only components and
+  cover each assertion at its owning layer.

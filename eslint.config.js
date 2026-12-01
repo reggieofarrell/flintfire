@@ -1,8 +1,8 @@
 import {
   createSonarEslintConfig,
   eslintPrettierConfig,
-} from '@casadega-development/ts-repo-tooling/eslint';
-import { loadSonarRuleSet } from '@casadega-development/ts-repo-tooling/sonar';
+} from '@casadega-development/repo-tooling/eslint';
+import { loadSonarRuleSet } from '@casadega-development/repo-tooling/sonar';
 import js from '@eslint/js';
 // import-x is the ESLint 10-compatible fork of eslint-plugin-import. FlintFire
 // keeps its website-specific dependency boundary local because that policy is

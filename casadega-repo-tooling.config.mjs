@@ -1,4 +1,4 @@
-import { defineConfig } from '@casadega-development/ts-repo-tooling';
+import { defineConfig } from '@casadega-development/repo-tooling';
 
 /**
  * Bind Casadega's shared repository tooling to FlintFire's intentionally

@@ -13,9 +13,8 @@ globs: **/*.{test,spec}.{js,mjs,ts,tsx}
 - Run relevant existing tests before changing their expectations. Presume an existing failure is a
   regression until a requested behavior change justifies the new expectation. Report each changed
   expectation with its old and new values and the request or contract authorizing the change.
-- For bug fixes, first observe the narrow regression test fail against the unfixed behavior. For new
-  behavior, falsify the important assertions with a reversible local source mutation as required by
-  casadega-test-falsification. A green test derived only from newly written code is not an oracle.
+- Follow casadega-test-falsification for new and materially strengthened behavioral tests. Verify
+  the focused test fails against the targeted defect and passes after restoring the correct code.
 
 - Test observable behavior, public contracts, failure modes, boundary values, and cleanup. A test
   that merely executes code, snapshots implementation detail, or calls a private helper cannot prove
@@ -32,5 +31,15 @@ globs: **/*.{test,spec}.{js,mjs,ts,tsx}
   test that owns them. Do not use arbitrary sleeps, production services, or order-dependent state.
 - Do not delete, skip, weaken, or broadly mock meaningful tests merely to make the suite pass.
   Resolve ambiguous competing contracts with the user.
-- Preserve coverage ratchets and follow the shared casadega-test-falsification rule for regression,
-  guard, rejection, and behavior-preserving-refactor tests.
+- Preserve coverage ratchets. Use the shared quality-gates rule to choose the checks for the current
+  handoff.
+
+## Frontend coverage
+
+- Default to Playwright functional tests for user-facing React behavior. Use contract-backed mocks
+  for remote dependencies when the journey can be verified locally.
+- Keep focused unit tests for frontend logic such as reducers, query behavior, and subscription
+  lifecycles.
+- Reserve isolated React component tests for substantial interaction contracts the component owns
+  that benefit from focused coverage. Skip dedicated tests for presentation-only components and
+  cover each assertion at its owning layer.

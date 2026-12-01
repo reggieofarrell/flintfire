@@ -1,12 +1,12 @@
 {
   "lockfileVersion": 1,
   "sources": {
-    "@casadega-development/ts-repo-tooling": {
-      "registry": "https://npm.pkg.github.com",
-      "requestedVersion": "0.9.0",
-      "resolvedVersion": "0.9.0",
-      "integrity": "sha512-29Vh9K0lGZNooibuiNTNECKvGhtPp0Y/A9PHeJ/fY/aS2VTBg0Fv+Vf+sDsVvXRknEoknqH/3LrELccTQzOlJQ==",
-      "resolvedAt": "2026-10-29T17:31:55.698Z",
+    "@casadega-development/repo-tooling": {
+      "registry": "https://packages.casadega.dev",
+      "requestedVersion": "0.17.0",
+      "resolvedVersion": "0.17.0",
+      "integrity": "sha512-pY0WjBypFimHHQ3oZJ6xGMaR13ZcPsrALdwaar+Bv2S8AQWzKoj1b6ybRw4zhkuiAOg2su4LpujqiKZUxSBIJw==",
+      "resolvedAt": "2026-12-01T18:28:03.593Z",
       "skills": {
         "casadega-create-branch": {
           "integrity": "sha256-3b591ff8c4113f6e2b69558c0920d380f46ac28d836b6be450af24ec4383f669"
@@ -17,13 +17,13 @@
           "integrity": "sha256-71dc5c836d160be4ec71069b5e4b59076ef1185e8d825bff668480f9524d088b"
         },
         "casadega-sonarqube-safety": {
-          "integrity": "sha256-955f7c93ba42d1faee232242c42452bfc7d7ca5e5dcca2a25f562c1c1e896966"
+          "integrity": "sha256-088fa1235b9117ec32696c40f4c52cce47eb71d87fff3b7d3c77c36a3eba79ea"
         },
         "casadega-test-falsification": {
-          "integrity": "sha256-24dfed9a96f9a1f0bb9ef34051832f0de0c94c1fb8c5e45744fd714e40be16b6"
+          "integrity": "sha256-c53ea998cbdac6e1a8cd17804258450f23a59da1827bb09fa0e51d75f75a7c0a"
         },
         "casadega-testing-quality": {
-          "integrity": "sha256-c40e94a20f3140964ad57363d5fa48d05e512fa3db6653391b9ff433322d64b6"
+          "integrity": "sha256-4ebe109841ad86507ebaa222704701f049243cb07ee7b019d9de62b4f1cff31f"
         }
       },
       "ruleSelection": [
