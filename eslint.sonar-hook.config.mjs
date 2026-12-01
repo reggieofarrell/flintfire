@@ -1,5 +1,5 @@
-import { createSonarHookEslintConfig } from '@casadega-development/ts-repo-tooling/eslint';
-import { loadSonarRuleSet } from '@casadega-development/ts-repo-tooling/sonar';
+import { createSonarHookEslintConfig } from '@casadega-development/repo-tooling/eslint';
+import { loadSonarRuleSet } from '@casadega-development/repo-tooling/sonar';
 import { URL } from 'node:url';
 
 /**

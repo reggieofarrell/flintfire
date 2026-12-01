@@ -28,8 +28,6 @@ permissions:
 
 # Point CI npm processes at the runner-only auth placeholder. The credential
 # itself remains scoped to the explicit install and RuleSync restoration steps.
-env:
-  NPM_CONFIG_USERCONFIG: ${{ github.workspace }}/.github/npmrc
 
 jobs:
   test:
@@ -72,8 +70,6 @@ jobs:
           java-version: 21
 
       - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm ci
 
       - name: Run ${{ matrix.label }}
@@ -97,9 +93,7 @@ jobs:
   sonarqube:
     name: SonarQube
     needs: test
-    # Secrets are unavailable to workflows triggered from forks. External fork
-    # CI is intentionally unsupported now that the development toolchain uses a
-    # private package; this guard keeps the authoritative scan on trusted refs.
+    # The authoritative SonarQube scan uses secrets available only to trusted refs.
     if: >-
       ${{ !cancelled() && (github.event_name != 'pull_request' ||
       github.event.pull_request.head.repo.full_name == github.repository) }}
@@ -109,7 +103,6 @@ jobs:
       packages: read
     uses: Casadega-Development/action-workflows/.github/workflows/sonar-scan.yml@4779d64bef299ba4bee7b6dc4b829cf05d617d37 # v1.0.1
     secrets:
-      NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:
       # A failed test matrix must produce an explicit scan failure instead of a skipped check.
@@ -162,8 +155,6 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm ci
 
       # Type-checks src + *.type-test.ts (the write-input type assertions), which the jest suites
@@ -184,12 +175,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm ci
       - name: Restore locked shared RuleSync policy
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm run rules:install
       - name: Format check
         # eslint extends eslint-config-prettier (formatting rules disabled), so `npm run lint` does
@@ -240,8 +227,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm ci
       - name: Manifest / lockfile metadata agreement
         run: npm run check:manifest
@@ -270,8 +255,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm ci
       - name: Build
         run: npm run build
@@ -304,8 +287,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm ci
       - name: Build
         run: npm run build
@@ -330,8 +311,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm ci
       - name: Runtime dependency audit
         run: npm run check:audit
@@ -372,8 +351,6 @@ jobs:
           node-version: 22
           cache: npm
       - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm ci
       - name: Build
         run: npm run build

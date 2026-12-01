@@ -174,9 +174,8 @@ npm run build
 npm test
 ```
 
-Development uses the private `@casadega-development/ts-repo-tooling` package. Maintainers must
-configure read access before installing dependencies; see
-[private package access](docs/development/private-packages.md). Untrusted fork CI is intentionally
+Development uses `@casadega-development/repo-tooling` through the public Casadega mirror. See
+[shared tooling packages](docs/development/private-packages.md). Untrusted fork CI is intentionally
 not supported.
 
 `.npmrc` sets `min-release-age=2` (npm 11.10+, shipped with Node 24). Fresh publishes are not

@@ -29,5 +29,5 @@ description: Keep SonarQube scans pinned to each repository's committed server a
 - Preserve exit status `0` for success, `1` for blocking failures, and `2` only for unavailable
   external prerequisites. A quality failure, invalid token, malformed configuration, or scanner
   failure must never be converted into a skip.
-- Pin TypeScript Repo Tooling and shared RuleSync inputs to reviewed versions or lock revisions.
-  Adopt changes explicitly instead of consuming a floating branch in protected quality gates.
+- Pin Repo Tooling and shared RuleSync inputs to reviewed versions or lock revisions. Adopt changes
+  explicitly instead of consuming a floating branch in protected quality gates.

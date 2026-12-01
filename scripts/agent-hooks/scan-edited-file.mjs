@@ -15,7 +15,7 @@ try {
   // The package's public entry and sibling CLI belong to this consumer's installed release.
   // Invoking Node directly avoids shell shims and downloads during an edit.
   const cli = resolve(
-    dirname(fileURLToPath(import.meta.resolve('@casadega-development/ts-repo-tooling'))),
+    dirname(fileURLToPath(import.meta.resolve('@casadega-development/repo-tooling'))),
     'cli.js',
   );
   const result = spawnSync(process.execPath, [cli, 'hook', 'agent-edit', '--cwd', root], {
